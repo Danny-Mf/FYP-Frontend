@@ -23,7 +23,8 @@ Start the backend first, then:
 npm.cmd run dev
 ```
 
-Open http://localhost:3000. The page expects the backend at
+Open http://localhost:3000. To check the connections, open
+http://localhost:3000/status. The frontend expects the backend at
 http://127.0.0.1:8000. To use another address, set `BACKEND_URL` in a file named
 `.env.local`.
 

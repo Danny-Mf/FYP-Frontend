@@ -1,20 +1,28 @@
 "use client";
 
 import { useActionState, useId } from "react";
-import type { FormState } from "./actions";
+import type { FormState } from "@/lib/submit";
 
-export type FieldProps = Omit<React.ComponentProps<"input">, "name"> & {
-  name: string;
-  label: string;
+type SharedProps = { name: string; label: string; hint?: string };
+type InputProps = SharedProps &
+  Omit<React.ComponentProps<"input">, "name"> & { options?: undefined };
+type SelectProps = SharedProps & {
+  options: { value: string; label: string }[];
+  defaultValue?: string;
+  required?: boolean;
 };
 
 type FormProps = {
   action: (state: FormState, formData: FormData) => Promise<FormState>;
-  fields: FieldProps[];
+  fields?: (InputProps | SelectProps)[];
   submitLabel: string;
+  secondary?: boolean;
 };
 
-export function Form({ action, fields, submitLabel }: FormProps) {
+const CONTROL_STYLE =
+  "w-full rounded border border-gray-500 bg-background px-3 py-2";
+
+export function Form({ action, fields = [], submitLabel, secondary }: FormProps) {
   const [state, formAction, pending] = useActionState(action, {});
   // Next.js keeps the previous page hidden, so two forms can exist at once.
   const formId = useId();
@@ -25,23 +33,47 @@ export function Form({ action, fields, submitLabel }: FormProps) {
           {state.message}
         </p>
       )}
-      {fields.map(({ name, label, ...input }) => {
+      {state.success && (
+        <p role="status" className="text-green-700 dark:text-green-400">
+          {state.success}
+        </p>
+      )}
+      {fields.map(({ name, label, hint, ...field }) => {
         const id = `${formId}-${name}`;
         const error = state.errors?.[name];
+        const value = state.values?.[name] ?? field.defaultValue;
+        const shared = {
+          id,
+          name,
+          defaultValue: value,
+          "aria-invalid": error ? true : undefined,
+          "aria-describedby":
+            [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") ||
+            undefined,
+          className: CONTROL_STYLE,
+        };
         return (
           <div key={name} className="space-y-1">
             <label htmlFor={id} className="block font-medium">
               {label}
             </label>
-            <input
-              {...input}
-              id={id}
-              name={name}
-              defaultValue={state.values?.[name]}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? `${id}-error` : undefined}
-              className="w-full rounded border border-gray-500 px-3 py-2"
-            />
+            {field.options ? (
+              // A new key makes React keep the choice after an error.
+              <select key={String(value)} {...shared} required={field.required}>
+                {field.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input {...field} {...shared} />
+            )}
+            {hint && (
+              <p id={`${id}-hint`} className="text-sm opacity-75">
+                {hint}
+              </p>
+            )}
             {error && (
               <p
                 id={`${id}-error`}
@@ -57,7 +89,11 @@ export function Form({ action, fields, submitLabel }: FormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-green-700 px-4 py-2 font-medium text-white hover:bg-green-800 disabled:opacity-60"
+        className={`rounded px-4 py-2 font-medium disabled:opacity-60 ${
+          secondary
+            ? "border border-gray-500"
+            : "w-full bg-green-700 text-white hover:bg-green-800"
+        }`}
       >
         {pending ? "Please wait..." : submitLabel}
       </button>

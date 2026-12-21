@@ -2,10 +2,14 @@ import "server-only";
 
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
 
-type Options = { method?: "GET" | "POST"; body?: unknown; token?: string };
+export type ApiOptions = {
+  method?: "GET" | "POST" | "PUT";
+  body?: unknown;
+  token?: string;
+};
 
 /** Call the backend. Throws if it cannot be reached within 10 seconds. */
-export function callApi(path: string, { method, body, token }: Options = {}) {
+export function callApi(path: string, { method, body, token }: ApiOptions = {}) {
   const headers = new Headers();
   if (body !== undefined) headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);

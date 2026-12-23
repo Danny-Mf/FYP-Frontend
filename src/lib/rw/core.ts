@@ -263,4 +263,7 @@ export const core: Record<string, string> = {
   "As of {when}": "Kugeza {when}",
   "Main": "Irya mbere",
   "Low stock": "Ibicuruzwa bike",
+  "Scan or type a cell code": "Soma cyangwa wandike kode y'akazu",
+  "Find cell": "Shaka akazu",
+  "No cell has that code.": "Nta kazu gafite iyo kode.",
 };

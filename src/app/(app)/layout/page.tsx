@@ -3,6 +3,7 @@ import { ActionButton } from "@/components/action-button";
 import { JsonForm } from "@/components/json-form";
 import { Badge, ButtonLink, Card, cx, EmptyState, Notice, PageHeader } from "@/components/ui";
 import { getT } from "@/lib/i18n-server";
+import { CellFinder } from "./cell-finder";
 import { currentBranch, getAsUser, getBranches, query, requireUser, STOCK_STAFF } from "@/lib/session";
 
 type Cell = { id: number; code: string; number: number; capacity: number | null; is_prime: boolean; is_active: boolean; quantity: number; worst_status: string | null };
@@ -38,7 +39,7 @@ export default async function LayoutPage() {
       <PageHeader
         title={t("Store layout")}
         description={t("Zones, rows and cells, coloured by the worst expiry status of the stock they hold. Select a cell to see what it holds.")}
-        actions={<ButtonLink href={`/layout/labels${query({ branch_id: branch })}`} variant="secondary">{t("Print location labels")}</ButtonLink>}
+        actions={<><CellFinder branchId={branch} /><ButtonLink href={`/layout/labels${query({ branch_id: branch })}`} variant="secondary">{t("Print location labels")}</ButtonLink></>}
       />
       <Card>
         <ul className="flex flex-wrap gap-4 text-sm" aria-label={t("Legend")}>

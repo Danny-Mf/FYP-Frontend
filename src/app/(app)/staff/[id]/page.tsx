@@ -1,71 +1,47 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Form } from "@/app/form";
-import { getBranches, getStaff } from "@/lib/data";
-import { requireAdmin } from "@/lib/session";
-import { setStaffActive, setTemporaryPassword } from "../../actions";
-import { StaffForm } from "../staff-form";
-
-export const metadata: Metadata = { title: "Edit staff | Supermarket Expiry System" };
-
-const SECTION_STYLE = "space-y-3 border-t border-gray-300 pt-6 dark:border-gray-700";
+import { ActionButton } from "@/components/action-button";
+import { JsonForm } from "@/components/json-form";
+import { Card, PageHeader } from "@/components/ui";
+import { getT } from "@/lib/i18n-server";
+import { getAsUser, getBranches, MANAGERS, requireUser } from "@/lib/session";
+import type { StaffMember } from "../page";
+import { staffFields } from "../staff-fields";
 
 export default async function EditStaffPage({ params }: PageProps<"/staff/[id]">) {
-  const admin = await requireAdmin();
+  const me = await requireUser(MANAGERS);
+  const t = await getT();
   const { id } = await params;
-  const [staff, branches] = await Promise.all([getStaff(), getBranches()]);
-  const person = staff.find((item) => String(item.id) === id);
+  const [staff, branches] = await Promise.all([getAsUser<StaffMember[]>("/staff"), getBranches()]);
+  const person = staff.find((s) => String(s.id) === id);
   if (!person) notFound();
   return (
-    <div className="max-w-md space-y-6">
-      <h1 className="text-2xl font-semibold">Edit staff</h1>
-      <StaffForm branches={branches} person={person} />
-
-      <section className={SECTION_STYLE}>
-        <h2 className="text-lg font-semibold">Reset password</h2>
-        {person.id === admin.id ? (
-          <p>
-            This is your account.{" "}
-            <Link href="/change-password" className="underline">
-              Change your password
-            </Link>
-          </p>
-        ) : (
-          <Form
-            action={setTemporaryPassword.bind(null, person.id)}
-            submitLabel="Save temporary password"
-            secondary
-            fields={[
-              {
-                name: "password",
-                label: "Temporary password",
-                hint: "At least 8 characters. This logs them out everywhere.",
-                autoComplete: "off",
-                minLength: 8,
-                maxLength: 128,
-                required: true,
-              },
-            ]}
-          />
-        )}
-      </section>
-
-      <section className={SECTION_STYLE}>
-        <h2 className="text-lg font-semibold">
-          {person.is_active ? "Deactivate account" : "Reactivate account"}
-        </h2>
-        <p>
-          {person.is_active
-            ? "They are logged out and cannot log in. Their records are kept."
-            : "They can log in again with their password."}
-        </p>
-        <Form
-          action={setStaffActive.bind(null, person.id, !person.is_active)}
-          submitLabel={person.is_active ? "Deactivate" : "Reactivate"}
-          secondary
-        />
-      </section>
-    </div>
+    <>
+      <PageHeader title={person.full_name} description={<Link href="/staff" className="text-brand-700 hover:underline">← {t("All staff")}</Link>} />
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card title={t("Details")} className="lg:col-span-2">
+          <JsonForm method="PUT" path={`/staff/${person.id}`} submitLabel={t("Save changes")} columns={2} fields={staffFields(t, branches, me, person)} />
+        </Card>
+        <div className="space-y-6">
+          <Card title={t("Reset password")}>
+            {person.id === me.id ? (
+              <p className="text-sm">{t("This is your account.")} <Link href="/account" className="text-brand-700 underline">{t("Change your password")}</Link></p>
+            ) : (
+              <JsonForm method="PUT" path={`/staff/${person.id}/password`} submitLabel={t("Save temporary password")} variant="secondary" resetOnSuccess
+                successMessage={t("Temporary password saved. They must change it the next time they log in.")}
+                fields={[{ name: "password", label: t("Temporary password"), hint: t("At least 8 characters. This logs them out everywhere and unlocks the account."), required: true }]} />
+            )}
+          </Card>
+          <Card title={person.is_active ? t("Deactivate account") : t("Reactivate account")}>
+            <p className="mb-3 text-sm text-slate-600">
+              {person.is_active ? t("They are logged out and cannot log in. Their records are kept.") : t("They can log in again with their password.")}
+            </p>
+            <ActionButton method="PUT" path={`/staff/${person.id}/active`} body={{ is_active: !person.is_active }}
+              label={person.is_active ? t("Deactivate") : t("Reactivate")} variant={person.is_active ? "danger" : "secondary"}
+              confirm={person.is_active ? t("Deactivate {name}?", { name: person.full_name }) : undefined} />
+          </Card>
+        </div>
+      </div>
+    </>
   );
 }

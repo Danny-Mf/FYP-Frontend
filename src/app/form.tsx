@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState, useId } from "react";
+import { useT } from "@/components/i18n-provider";
+import { buttonClass, cx, INPUT, Notice } from "@/components/ui";
 import type { FormState } from "@/lib/submit";
 
 type SharedProps = { name: string; label: string; hint?: string };
@@ -19,25 +21,17 @@ type FormProps = {
   secondary?: boolean;
 };
 
-const CONTROL_STYLE =
-  "w-full rounded border border-gray-500 bg-background px-3 py-2";
+const CONTROL_STYLE = cx(INPUT, "w-full");
 
 export function Form({ action, fields = [], submitLabel, secondary }: FormProps) {
+  const t = useT();
   const [state, formAction, pending] = useActionState(action, {});
   // Next.js keeps the previous page hidden, so two forms can exist at once.
   const formId = useId();
   return (
     <form action={formAction} className="space-y-4">
-      {state.message && (
-        <p role="alert" className="text-red-700 dark:text-red-400">
-          {state.message}
-        </p>
-      )}
-      {state.success && (
-        <p role="status" className="text-green-700 dark:text-green-400">
-          {state.success}
-        </p>
-      )}
+      {state.message && <Notice tone="red">{t(state.message)}</Notice>}
+      {state.success && <Notice tone="green">{t(state.success)}</Notice>}
       {fields.map(({ name, label, hint, ...field }) => {
         const id = `${formId}-${name}`;
         const error = state.errors?.[name];
@@ -54,7 +48,7 @@ export function Form({ action, fields = [], submitLabel, secondary }: FormProps)
         };
         return (
           <div key={name} className="space-y-1">
-            <label htmlFor={id} className="block font-medium">
+            <label htmlFor={id} className="block text-sm font-medium text-slate-800">
               {label}
             </label>
             {field.options ? (
@@ -70,7 +64,7 @@ export function Form({ action, fields = [], submitLabel, secondary }: FormProps)
               <input {...field} {...shared} />
             )}
             {hint && (
-              <p id={`${id}-hint`} className="text-sm opacity-75">
+              <p id={`${id}-hint`} className="text-xs text-slate-500">
                 {hint}
               </p>
             )}
@@ -78,24 +72,16 @@ export function Form({ action, fields = [], submitLabel, secondary }: FormProps)
               <p
                 id={`${id}-error`}
                 role="alert"
-                className="text-sm text-red-700 dark:text-red-400"
+                className="text-sm text-red-700"
               >
-                {error}
+                {t(error)}
               </p>
             )}
           </div>
         );
       })}
-      <button
-        type="submit"
-        disabled={pending}
-        className={`rounded px-4 py-2 font-medium disabled:opacity-60 ${
-          secondary
-            ? "border border-gray-500"
-            : "w-full bg-green-700 text-white hover:bg-green-800"
-        }`}
-      >
-        {pending ? "Please wait..." : submitLabel}
+      <button type="submit" disabled={pending} className={cx(buttonClass(secondary ? "secondary" : "primary"), !secondary && "w-full py-2.5")}>
+        {pending ? t("Please wait...") : submitLabel}
       </button>
     </form>
   );

@@ -23,7 +23,7 @@ export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
           columns={[
             { key: "title", label: t("Task"), render: (r) => <><p className="font-medium">{r.title}</p>{r.details && <p className="max-w-2xl text-xs text-slate-600">{r.details}</p>}</> },
             { key: "target_cell_code", label: t("Cell"), className: "font-mono", render: (r) => r.target_cell_code ?? "-" },
-            { key: "batch_id", label: t("Batch"), render: (r) => (r.batch_id ? <a className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>#{r.batch_id}</a> : "-") },
+            { key: "batch_id", label: t("Batch"), render: (r) => (r.batch_id ? <a className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>#{r.batch_id}</a> : "-") },
             { key: "created_at", label: t("Created"), render: (r) => dateTime(r.created_at) },
             { key: "status", label: "", align: "right", render: (r) => r.status === "open"
               ? <ActionButton path={`/tasks/${r.id}/done`} label={t("Mark done")} variant="primary" />

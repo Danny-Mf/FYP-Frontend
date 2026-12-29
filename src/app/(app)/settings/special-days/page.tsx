@@ -13,7 +13,7 @@ export default async function SpecialDaysPage() {
   const days = await getAsUser<{ id: number; day: string; name: string }[]>("/special-days");
   return (
     <>
-      <PageHeader title={t("Special days")} description={<><Link href="/settings" className="text-brand-700 hover:underline">← {t("Shop settings")}</Link> · {t("Holidays such as Umuganura or Christmas, and month-end salary days. Forecasts expect different sales on them.")}</>} />
+      <PageHeader title={t("Special days")} description={<><Link href="/settings" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("Shop settings")}</Link> · {t("Holidays such as Umuganura or Christmas, and month-end salary days. Forecasts expect different sales on them.")}</>} />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card padded={false} className="lg:col-span-2">
           <DataTable empty={t("No special days yet.")} rows={days} columns={[

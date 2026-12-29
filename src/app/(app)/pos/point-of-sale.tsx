@@ -211,18 +211,18 @@ export function PointOfSale({ branchId, branchName, cashierName, shopName, shift
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink-900 px-5 py-4 text-white">
         <div>
-          <h1 className="text-xl font-semibold">{t("Point of sale")}</h1>
-          <p className="text-sm text-slate-600">{shopName} · {branchName} · {cashierName} · {t("Shift since {time}", { time: dateTime(shift.opened_at) })}</p>
+          <h1 className="font-display text-2xl font-bold">{t("Point of sale")}</h1>
+          <p className="text-sm text-white/60">{shopName} · {branchName} · {cashierName} · {t("Shift since {time}", { time: dateTime(shift.opened_at) })}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className={cx("inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium", online ? "bg-green-50 text-green-800" : "bg-amber-50 text-amber-800")}>
             {online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}{online ? t("Online") : t("Offline")}
           </span>
           {queued > 0 && <button type="button" onClick={sync} className={buttonClass("secondary", "sm")}>{t("{count} sale(s) waiting to send", { count: queued })}</button>}
-          <span className="rounded-full bg-slate-100 px-2.5 py-1">{t("{count} sales, {total}", { count: shift.sales_count, total: money(shift.total) })}</span>
-          <button type="button" onClick={() => setClosing(true)} className={buttonClass("secondary", "sm")}>{t("Close shift")}</button>
+          <span className="rounded-full bg-white/10 px-2.5 py-1">{t("{count} sales, {total}", { count: shift.sales_count, total: money(shift.total) })}</span>
+          <button type="button" onClick={() => setClosing(true)} className="rounded-lg border border-white/25 px-3 py-1.5 text-sm font-medium hover:bg-white/10">{t("Close shift")}</button>
         </div>
       </div>
 
@@ -250,9 +250,10 @@ export function PointOfSale({ branchId, branchName, cashierName, shopName, shift
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
             {quick.map((p) => (
               <button key={p.id} type="button" onClick={() => add(p)} disabled={p.stock <= 0}
-                className="flex min-h-20 flex-col justify-between rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition hover:border-brand-600 hover:shadow disabled:opacity-40">
-                <span className="line-clamp-2 text-sm font-medium leading-tight">{p.name}</span>
-                <span className="text-sm font-semibold tabular-nums text-brand-800">{money(p.price)}</span>
+                className="group relative flex min-h-24 flex-col justify-between rounded-2xl border border-[#e7e1d5] bg-white p-3 pt-4 text-left shadow-[0_6px_16px_-12px_rgb(20_26_46/0.4)] transition hover:-translate-y-0.5 hover:border-brand-600 active:translate-y-0 disabled:opacity-40">
+                <span aria-hidden className="absolute right-3 top-3 size-2.5 rounded-full border border-[#d9d2c4] bg-paper" />
+                <span className="line-clamp-2 pr-4 text-sm font-medium leading-tight">{p.name}</span>
+                <span className="mt-2 inline-flex w-fit rounded-md bg-brand-50 px-2 py-0.5 font-display text-sm font-bold tabular-nums text-brand-800">{money(p.price)}</span>
               </button>
             ))}
           </div>
@@ -270,9 +271,10 @@ export function PointOfSale({ branchId, branchName, cashierName, shopName, shift
           )}
         </section>
 
-        <section className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-2" aria-label={t("Cart")}>
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-            <h2 className="font-semibold">{t("Cart")}</h2>
+        <section className="receipt-edge mb-3 flex flex-col self-start rounded-t-2xl bg-white shadow-[0_10px_30px_-18px_rgb(20_26_46/0.45)] lg:col-span-2" aria-label={t("Cart")}>
+          <div aria-hidden className="barcode-stripes h-2 rounded-t-2xl text-ink-900/80" />
+          <div className="flex items-center justify-between border-b border-dashed border-[#d9d2c4] px-4 py-3">
+            <h2 className="font-display text-lg font-bold">{t("Cart")}</h2>
             {cart.length > 0 && (
               <span className="flex gap-1">
                 <button type="button" onClick={hold} className={buttonClass("ghost", "sm")}><Pause className="size-4" />{t("Hold")}</button>
@@ -316,12 +318,12 @@ export function PointOfSale({ branchId, branchName, cashierName, shopName, shift
             })}
           </ul>
           {cart.length > 0 && (
-            <div className="space-y-3 border-t border-slate-200 p-4">
+            <div className="space-y-3 border-t border-dashed border-[#d9d2c4] p-4">
               <dl className="space-y-1 text-sm">
                 <div className="flex justify-between"><dt>{t("Subtotal")}</dt><dd className="tabular-nums">{money(priced?.subtotal ?? localTotal)}</dd></div>
                 {priced && priced.discount > 0 && <div className="flex justify-between text-green-700"><dt>{t("You save")}</dt><dd className="tabular-nums">−{money(priced.discount)}</dd></div>}
                 {priced && <div className="flex justify-between text-slate-500"><dt>{t("VAT included")}</dt><dd className="tabular-nums">{money(priced.vat)}</dd></div>}
-                <div className="flex justify-between text-2xl font-bold"><dt>{t("Total")}</dt><dd className="tabular-nums">{money(total)}</dd></div>
+                <div className="flex justify-between border-t border-dashed border-[#d9d2c4] pt-2 font-display text-3xl font-bold"><dt>{t("Total")}</dt><dd className="tabular-nums">{money(total)}</dd></div>
                 {!priced && !problem && <p className="text-xs text-amber-700">{online ? t("Checking prices...") : t("Offline: list prices shown; discounts apply when the sale is sent.")}</p>}
               </dl>
               <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label={t("Payment method")}>
@@ -346,7 +348,7 @@ export function PointOfSale({ branchId, branchName, cashierName, shopName, shift
                 </div>
               )}
               <button type="button" onClick={checkout} disabled={pending || Boolean(problem) || (method === "cash" && paid < total)}
-                className="w-full rounded-xl bg-brand-700 py-4 text-xl font-bold text-white shadow hover:bg-brand-800 disabled:opacity-50">
+                className="w-full rounded-xl bg-brand-700 py-4 font-display text-xl font-bold text-white shadow-[0_8px_20px_-8px_rgb(194_65_28/0.7)] transition hover:bg-brand-800 active:translate-y-px disabled:opacity-50">
                 {pending ? t("Please wait...") : t("Checkout {total}", { total: money(total) })}
               </button>
             </div>

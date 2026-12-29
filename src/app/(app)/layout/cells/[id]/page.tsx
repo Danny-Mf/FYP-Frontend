@@ -21,7 +21,7 @@ export default async function CellPage({ params }: PageProps<"/layout/cells/[id]
   return (
     <>
       <PageHeader title={<span className="font-mono">{cell.code}</span>}
-        description={<Link href="/layout" className="text-brand-700 hover:underline">← {t("Store layout")}</Link>}
+        description={<Link href="/layout" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("Store layout")}</Link>}
         actions={canManage && <ButtonLink href={`/stock/transfer?cell=${cell.id}`} variant="secondary">{t("Move stock")}</ButtonLink>} />
       <Card>
         <DetailList items={[
@@ -37,8 +37,8 @@ export default async function CellPage({ params }: PageProps<"/layout/cells/[id]
           empty={t("This cell is empty.")}
           rows={cell.contents}
           columns={[
-            { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/products/${r.product_id}`}>{r.product_name}</Link> },
-            { key: "batch_id", label: t("Batch"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>#{r.batch_id}</Link> },
+            { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/products/${r.product_id}`}>{r.product_name}</Link> },
+            { key: "batch_id", label: t("Batch"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>#{r.batch_id}</Link> },
             { key: "quantity", label: t("Units"), align: "right" },
             { key: "expiry_date", label: t("Expiry"), render: (r) => (r.expiry_date ? date(r.expiry_date) : t("No expiry")) },
             { key: "status", label: t("Status"), render: (r) => <StatusBadge status={r.status} t={t} /> },

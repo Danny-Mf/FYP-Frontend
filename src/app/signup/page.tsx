@@ -32,7 +32,7 @@ async function SignupContent() {
           { name: "password", label: t("Password (at least 8 characters)"), type: "password", autoComplete: "new-password", minLength: 8, maxLength: 128, required: true },
         ]}
       />
-      <p className="text-sm">{t("Already registered?")} <Link href="/login" className="font-medium text-brand-700 hover:underline">{t("Log in")}</Link></p>
+      <p className="text-sm">{t("Already registered?")} <Link href="/login" className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">{t("Log in")}</Link></p>
     </AuthShell>
   );
 }

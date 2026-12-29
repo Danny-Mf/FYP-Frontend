@@ -19,7 +19,7 @@ export default async function SuppliersPage() {
           empty={t("No suppliers yet.")}
           rows={suppliers}
           columns={[
-            { key: "name", label: t("Supplier"), render: (s) => <Link className="font-medium text-brand-700 hover:underline" href={`/suppliers/${s.id}`}>{s.name}</Link> },
+            { key: "name", label: t("Supplier"), render: (s) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/suppliers/${s.id}`}>{s.name}</Link> },
             { key: "contact", label: t("Contact"), render: (s) => <><p>{s.contact_person ?? "-"}</p><p className="text-xs text-slate-500">{[s.phone && `+${s.phone}`, s.email].filter(Boolean).join(" · ")}</p></> },
             { key: "returns", label: t("Returns"), render: (s) => (s.accepts_returns ? <Badge tone="green">{t("Yes, {days}+ days left", { days: s.min_return_days })}</Badge> : <Badge>{t("No")}</Badge>) },
             { key: "lead_time_days", label: t("Lead time"), align: "right", render: (s) => t("{days} days", { days: s.lead_time_days }) },

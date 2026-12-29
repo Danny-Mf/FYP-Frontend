@@ -2,6 +2,7 @@
 
 import { useActionState, useId } from "react";
 import { useT } from "@/components/i18n-provider";
+import { PasswordInput } from "@/components/password-input";
 import { buttonClass, cx, INPUT, Notice } from "@/components/ui";
 import type { FormState } from "@/lib/submit";
 
@@ -60,6 +61,8 @@ export function Form({ action, fields = [], submitLabel, secondary }: FormProps)
                   </option>
                 ))}
               </select>
+            ) : field.type === "password" ? (
+              <PasswordInput {...field} {...shared} />
             ) : (
               <input {...field} {...shared} />
             )}

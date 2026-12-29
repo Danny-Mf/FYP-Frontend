@@ -26,7 +26,7 @@ export default async function ListsPage() {
       <PageHeader title={t("Shelf lists")} description={t("What to bring from the store room today, oldest batch first, and which older batches to bring forward.")} actions={<PrintButton />} />
       <Card title={t("Shelf replenishment list")} padded={false}>
         <DataTable empty={t("Every product is at or above its shelf minimum.")} rows={refill} rowKey={(r) => `${r.batch_id}-${r.from_cell_id}`} columns={[
-          { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/products/${r.product_id}`}>{r.product_name}</Link> },
+          { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/products/${r.product_id}`}>{r.product_name}</Link> },
           { key: "on_shelf", label: t("On the shelf / minimum"), align: "right", render: (r) => `${r.on_shelf} / ${r.shelf_min}` },
           { key: "to_move", label: t("Bring"), align: "right", render: (r) => <b>{r.to_move}</b> },
           { key: "from_cell", label: t("From"), className: "font-mono" },
@@ -38,7 +38,7 @@ export default async function ListsPage() {
       <Card title={t("FEFO pick list: bring these forward first")} padded={false}>
         <DataTable empty={t("No older stock is hidden behind newer stock.")} rows={picks} rowKey={(r) => `${r.batch_id}-${r.from_cell_id}`} columns={[
           { key: "product_name", label: t("Product") },
-          { key: "batch_id", label: t("Batch"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>#{r.batch_id}</Link> },
+          { key: "batch_id", label: t("Batch"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>#{r.batch_id}</Link> },
           { key: "from_cell", label: t("From"), className: "font-mono" },
           { key: "quantity", label: t("Units"), align: "right" },
           { key: "newer_batch_cell", label: t("Newer batch is in"), className: "font-mono" },

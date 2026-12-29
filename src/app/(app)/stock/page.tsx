@@ -49,7 +49,7 @@ export default async function StockPage({ searchParams }: PageProps<"/stock">) {
           empty={t("No batches match.")}
           rows={result.items}
           columns={[
-            { key: "id", label: t("Batch"), render: (b) => <Link className="font-medium text-brand-700 hover:underline" href={`/batches/${b.id}`}>#{b.id}</Link> },
+            { key: "id", label: t("Batch"), render: (b) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${b.id}`}>#{b.id}</Link> },
             { key: "product_name", label: t("Product"), render: (b) => <><Link className="hover:underline" href={`/products/${b.product_id}`}>{b.product_name}</Link><p className="font-mono text-xs text-slate-500">{b.product_code}</p></> },
             { key: "locations", label: t("Cells"), render: (b) => <span className="font-mono text-xs">{b.locations.map((l) => `${l.cell_code} (${l.quantity})`).join(", ") || "-"}</span> },
             { key: "qty_remaining", label: t("Units"), align: "right", render: (b) => `${b.qty_remaining}/${b.qty_received}` },

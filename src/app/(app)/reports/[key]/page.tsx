@@ -33,7 +33,7 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
   const numeric = (c: Column) => ["money", "int", "number", "pct"].includes(c.type);
   return (
     <>
-      <PageHeader title={t(report.title)} description={<><Link href="/reports" className="text-brand-700 hover:underline">← {t("All reports")}</Link> · {t(report.description)}</>}
+      <PageHeader title={t(report.title)} description={<><Link href="/reports" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All reports")}</Link> · {t(report.description)}</>}
         actions={<>
           <a href={download("xlsx")} className={buttonClass("secondary")}><Download className="size-4" />Excel</a>
           <a href={download("pdf")} className={buttonClass("secondary")}><Download className="size-4" />PDF</a>

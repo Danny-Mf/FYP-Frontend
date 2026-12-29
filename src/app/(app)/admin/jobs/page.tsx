@@ -29,7 +29,7 @@ export default async function JobsPage() {
           { key: "name", label: t("File"), className: "font-mono text-xs" },
           { key: "created_at", label: t("Made"), render: (b) => dateTime(b.created_at) },
           { key: "size_kb", label: t("Size"), align: "right", render: (b) => `${b.size_kb.toLocaleString("en-US")} KB` },
-          { key: "dl", label: "", align: "right", render: (b) => <a className="font-medium text-brand-700 hover:underline" href={`/api/download${query({ path: `/platform/backups/${b.name}` })}`}>{t("Download")}</a> },
+          { key: "dl", label: "", align: "right", render: (b) => <a className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/api/download${query({ path: `/platform/backups/${b.name}` })}`}>{t("Download")}</a> },
         ]} />
         <p className="px-5 pb-4 text-sm text-slate-600">{t("To restore, stop the backend and use pg_restore as described in the backend README.")}</p>
       </Card>

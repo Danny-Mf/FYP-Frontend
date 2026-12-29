@@ -17,7 +17,7 @@ export default async function SupplierPage({ params }: PageProps<"/suppliers/[id
   const names = new Map(products.items.map((p) => [p.id, p.name]));
   return (
     <>
-      <PageHeader title={supplier.name} description={<Link href="/suppliers" className="text-brand-700 hover:underline">← {t("All suppliers")}</Link>} />
+      <PageHeader title={supplier.name} description={<Link href="/suppliers" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All suppliers")}</Link>} />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile label={t("Total bought")} value={money(supplier.total_bought)} />
         <StatTile label={t("Deliveries")} value={supplier.deliveries} />
@@ -39,7 +39,7 @@ export default async function SupplierPage({ params }: PageProps<"/suppliers/[id
           columns={[
             { key: "received_date", label: t("Received"), render: (r) => date(r.received_date) },
             { key: "delivery_note", label: t("Delivery note"), render: (r) => r.delivery_note ?? "-" },
-            { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>{r.product_name}</Link> },
+            { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>{r.product_name}</Link> },
             { key: "quantity", label: t("Units"), align: "right" },
             { key: "cost_price", label: t("Unit cost"), align: "right", render: (r) => money(r.cost_price) },
             { key: "value", label: t("Value"), align: "right", render: (r) => money(r.value) },

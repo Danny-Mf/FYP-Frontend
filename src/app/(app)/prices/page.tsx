@@ -21,7 +21,7 @@ export default async function PricesPage({ searchParams }: PageProps<"/prices">)
           empty={t("No price changes.")}
           rows={changes}
           columns={[
-            { key: "product_name", label: t("Product"), render: (c) => <Link className="text-brand-700 hover:underline" href={`/products/${c.product_id}`}>{c.product_name}</Link> },
+            { key: "product_name", label: t("Product"), render: (c) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/products/${c.product_id}`}>{c.product_name}</Link> },
             { key: "change", label: t("Change"), render: (c) => <span className="tabular-nums">{money(c.old_price)} → <b>{money(c.new_price)}</b></span> },
             { key: "effective_from", label: t("Effective"), render: (c) => dateTime(c.applied_at ?? c.effective_from) },
             { key: "status", label: t("Status"), render: (c) => <Badge tone={c.status === "applied" ? "green" : ["scheduled", "pending_approval"].includes(c.status) ? "amber" : "grey"}>{t(words(c.status))}</Badge> },

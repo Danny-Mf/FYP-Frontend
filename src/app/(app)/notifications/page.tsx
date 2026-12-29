@@ -31,7 +31,7 @@ export default async function NotificationsPage() {
                     <p className="text-xs text-slate-500">{dateTime(n.created_at)}</p>
                   </div>
                   <div className="flex gap-2">
-                    {n.link && <Link href={n.link} className="text-sm font-medium text-brand-700 hover:underline">{t("Open")}</Link>}
+                    {n.link && <Link href={n.link} className="text-sm font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">{t("Open")}</Link>}
                     {!n.read_at && <ActionButton path={`/notifications/${n.id}/read`} label={t("Mark as read")} variant="ghost" />}
                   </div>
                 </div>

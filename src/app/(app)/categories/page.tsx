@@ -29,7 +29,7 @@ export default async function CategoriesPage() {
             empty={t("No categories yet.")}
             rows={categories}
             columns={[
-              { key: "name", label: t("Name"), render: (c) => <Link className="font-medium text-brand-700 hover:underline" href={`/products?category_id=${c.id}`}>{c.name}</Link> },
+              { key: "name", label: t("Name"), render: (c) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/products?category_id=${c.id}`}>{c.name}</Link> },
               { key: "alert_days", label: t("Alert window"), render: (c) => (c.alert_days ? t("{days} days", { days: c.alert_days }) : t("Shop default ({days} days)", { days: settings.default_alert_days })) },
               { key: "storage_type", label: t("Storage"), render: (c) => storage(c.storage_type) },
               { key: "product_count", label: t("Products"), align: "right" },

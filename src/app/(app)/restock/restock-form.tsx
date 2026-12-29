@@ -72,6 +72,11 @@ export function RestockForm({ branchId, products, cells, suppliers, isManager, s
     setIssues([]);
   }
 
+  /** Ticking a confirmation keeps the warnings on screen, so the box stays visible. */
+  function confirm(key: number, change: Partial<Line>) {
+    setLines((current) => current.map((l) => (l.key === key ? { ...l, ...change } : l)));
+  }
+
   function body(checkOnly: boolean) {
     return {
       branch_id: branchId, supplier_id: supplierId ? Number(supplierId) : null, note_number: note.trim() || null, check_only: checkOnly,
@@ -211,9 +216,9 @@ export function RestockForm({ branchId, products, cells, suppliers, isManager, s
               </ul>
             )}
             <div className="mt-3 flex flex-wrap gap-4 text-sm">
-              {codes.has("below_cost") && isManager && <label className="flex items-center gap-2"><input type="checkbox" className="accent-brand-700" checked={line.confirm_below_cost} onChange={(e) => update(line.key, { confirm_below_cost: e.target.checked })} />{t("I approve selling below cost")}</label>}
-              {codes.has("short_shelf_life") && isManager && <label className="flex items-center gap-2"><input type="checkbox" className="accent-brand-700" checked={line.confirm_short_shelf_life} onChange={(e) => update(line.key, { confirm_short_shelf_life: e.target.checked })} />{t("I accept the short shelf life")}</label>}
-              {(codes.has("over_capacity") || codes.has("confirm_capacity")) && <label className="flex items-center gap-2"><input type="checkbox" className="accent-brand-700" checked={line.confirm_over_capacity} onChange={(e) => update(line.key, { confirm_over_capacity: e.target.checked })} />{t("The cell may go over its capacity")}</label>}
+              {codes.has("below_cost") && isManager && <label className="flex items-center gap-2"><input type="checkbox" className="accent-brand-700" checked={line.confirm_below_cost} onChange={(e) => confirm(line.key, { confirm_below_cost: e.target.checked })} />{t("I approve selling below cost")}</label>}
+              {codes.has("short_shelf_life") && isManager && <label className="flex items-center gap-2"><input type="checkbox" className="accent-brand-700" checked={line.confirm_short_shelf_life} onChange={(e) => confirm(line.key, { confirm_short_shelf_life: e.target.checked })} />{t("I accept the short shelf life")}</label>}
+              {(codes.has("over_capacity") || codes.has("confirm_capacity")) && <label className="flex items-center gap-2"><input type="checkbox" className="accent-brand-700" checked={line.confirm_over_capacity} onChange={(e) => confirm(line.key, { confirm_over_capacity: e.target.checked })} />{t("The cell may go over its capacity")}</label>}
             </div>
           </Card>
         );
@@ -223,7 +228,7 @@ export function RestockForm({ branchId, products, cells, suppliers, isManager, s
       {lines.length > 0 && (
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={pending} onClick={() => send(true)} className={buttonClass("secondary")}>{t("Check delivery")}</button>
-          <button type="button" disabled={pending} onClick={() => send(false)} className={buttonClass()}>{pending ? t("Please wait...") : t("Save delivery ({count} products)", { count: lines.length })}</button>
+          <button type="button" disabled={pending} onClick={() => send(false)} className={buttonClass("accent")}>{pending ? t("Please wait...") : t("Save delivery ({count} products)", { count: lines.length })}</button>
         </div>
       )}
     </div>

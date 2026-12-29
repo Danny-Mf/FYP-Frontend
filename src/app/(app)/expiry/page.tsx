@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink, Card, DataTable, PageHeader, StatTile, StatusBadge, Tabs } from "@/components/ui";
+import { ButtonLink, Card, DataTable, DaysLeft, PageHeader, StatTile, StatusBadge, Tabs } from "@/components/ui";
 import { date, money } from "@/lib/format";
 import { getT } from "@/lib/i18n-server";
 import { currentBranch, getAsUser, query, requireUser, STOCK_STAFF } from "@/lib/session";
@@ -33,10 +33,10 @@ export default async function ExpiryPage({ searchParams }: PageProps<"/expiry">)
       ]} />
       <Card padded={false}>
         <DataTable empty={t("No batches in this list.")} rows={lines} columns={[
-          { key: "product_name", label: t("Product"), render: (l) => <><Link className="font-medium text-brand-700 hover:underline" href={`/batches/${l.batch_id}`}>{l.product_name}</Link><p className="text-xs text-slate-500">#{l.batch_id}</p></> },
+          { key: "product_name", label: t("Product"), render: (l) => <><Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${l.batch_id}`}>{l.product_name}</Link><p className="text-xs text-slate-500">#{l.batch_id}</p></> },
           { key: "status", label: t("Status"), render: (l) => <StatusBadge status={l.status} t={t} /> },
           { key: "expiry_date", label: t("Expiry"), render: (l) => date(l.expiry_date) },
-          { key: "days_left", label: t("Days left"), align: "right", render: (l) => (l.days_left < 0 ? t("{days} ago", { days: -l.days_left }) : l.days_left) },
+          { key: "days_left", label: t("Days left"), render: (l) => <DaysLeft days={l.days_left} t={t} /> },
           { key: "locations", label: t("Location (row/cell)"), className: "font-mono text-xs" },
           { key: "quantity", label: t("Units"), align: "right" },
           { key: "value_at_cost", label: t("Value at cost"), align: "right", render: (l) => money(l.value_at_cost) },

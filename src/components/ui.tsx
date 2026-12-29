@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { T } from "@/lib/i18n";
+import { EmptyShelf } from "./brand";
 
 export function cx(...names: (string | false | null | undefined)[]) {
   return names.filter(Boolean).join(" ");
@@ -18,8 +19,9 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
+      <div className="space-y-1.5">
+        <span aria-hidden className="block h-1 w-10 rounded-full bg-brand-600" />
+        <h1 className="font-display text-3xl font-bold tracking-tight text-ink-900">{title}</h1>
         {description && <p className="max-w-3xl text-sm text-slate-600">{description}</p>}
       </div>
       {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
@@ -41,10 +43,10 @@ export function Card({
   padded?: boolean;
 }) {
   return (
-    <section className={cx("rounded-xl border border-slate-200 bg-white shadow-sm", className)}>
+    <section className={cx("rounded-2xl border border-[#e7e1d5] bg-white shadow-[0_1px_0_rgb(20_26_46/0.04),0_8px_24px_-16px_rgb(20_26_46/0.25)]", className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3">
-          {title && <h2 className="font-semibold text-slate-900">{title}</h2>}
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#e7e1d5] px-5 py-3">
+          {title && <h2 className="font-display text-lg font-semibold text-ink-900">{title}</h2>}
           {actions && <div className="no-print flex flex-wrap gap-2">{actions}</div>}
         </header>
       )}
@@ -54,7 +56,8 @@ export function Card({
 }
 
 const BUTTON = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 border border-brand-700",
+  primary: "bg-ink-900 text-white hover:bg-ink-700 border border-ink-900",
+  accent: "bg-brand-700 text-white hover:bg-brand-800 border border-brand-700",
   secondary: "bg-white text-slate-800 hover:bg-slate-50 border border-slate-300",
   danger: "bg-white text-red-700 hover:bg-red-50 border border-red-300",
   ghost: "text-slate-700 hover:bg-slate-100 border border-transparent",
@@ -142,12 +145,15 @@ export function StatTile({
   tone?: "red" | "amber" | "green";
   href?: string;
 }) {
-  const accent = tone === "red" ? "border-l-red-500" : tone === "amber" ? "border-l-amber-500" : tone === "green" ? "border-l-green-600" : "border-l-slate-300";
+  const strip = tone === "red" ? "bg-red-500" : tone === "amber" ? "bg-amber-400" : tone === "green" ? "bg-green-600" : "bg-[#d9d2c4]";
   const body = (
-    <div className={cx("h-full rounded-xl border border-slate-200 border-l-4 bg-white p-4 shadow-sm", accent, href && "transition hover:shadow-md")}>
-      <p className="text-sm text-slate-600">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{value}</p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+    <div className={cx("relative h-full overflow-hidden rounded-2xl border border-[#e7e1d5] bg-white p-4 pt-5 shadow-[0_8px_24px_-18px_rgb(20_26_46/0.35)]", href && "transition hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-18px_rgb(20_26_46/0.45)]")}>
+      <span aria-hidden className={cx("absolute inset-x-0 top-0 h-1.5", strip)} />
+      {/* the punched hole of a shelf price tag */}
+      <span aria-hidden className="absolute right-4 top-4 size-3 rounded-full border border-[#d9d2c4] bg-paper" />
+      <p className="pr-6 text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="mt-2 font-display text-[1.35rem] font-bold leading-none tabular-nums text-ink-900 sm:text-[1.7rem]">{value}</p>
+      {hint && <p className="mt-3 border-t border-dashed border-[#e7e1d5] pt-2 text-xs text-slate-500">{hint}</p>}
     </div>
   );
   return href ? <Link href={href} className="block">{body}</Link> : body;
@@ -206,8 +212,9 @@ export function DataTable<Row extends Record<string, unknown>>({
 
 export function EmptyState({ text, action }: { text: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-300 px-6 py-10 text-center text-sm text-slate-500">
-      <p>{text}</p>
+    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#d9d2c4] bg-white/60 px-6 py-10 text-center text-sm text-slate-500">
+      <EmptyShelf />
+      <p className="max-w-md">{text}</p>
       {action}
     </div>
   );
@@ -294,5 +301,25 @@ export function Pager({ page, total, size, params, t }: { page: number; total: n
         {page < pages && <Link className={buttonClass("secondary", "sm")} href={link(page + 1)}>{t("Next")}</Link>}
       </span>
     </nav>
+  );
+}
+
+/** Days left before expiry, drawn as a tear-off calendar page. */
+export function DaysLeft({ days, t }: { days: number | null | undefined; t: T }) {
+  if (days === null || days === undefined) return <span className="text-slate-400">-</span>;
+  const top = days < 0 ? "bg-slate-500" : days <= 7 ? "bg-red-600" : days <= 30 ? "bg-amber-500" : "bg-green-600";
+  return (
+    <span className="inline-flex w-12 flex-col overflow-hidden rounded-md border border-[#d9d2c4] bg-white text-center leading-none shadow-sm"
+      title={days < 0 ? t("{days} days ago", { days: -days }) : t("{days} days left", { days })}>
+      <span className={cx("h-1.5", top)} aria-hidden />
+      {days === 0 ? (
+        <span className="py-1.5 text-[10px] font-bold uppercase tracking-wide text-red-700">{t("today")}</span>
+      ) : (
+        <>
+          <span className="pt-1 font-display text-base font-bold tabular-nums text-ink-900">{Math.abs(days)}</span>
+          <span className="pb-1 text-[9px] uppercase tracking-wide text-slate-500">{days < 0 ? t("ago") : t("days")}</span>
+        </>
+      )}
+    </span>
   );
 }

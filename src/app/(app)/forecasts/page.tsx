@@ -41,7 +41,7 @@ async function Products({ branch, flag, t }: { branch: number | null; flag?: str
   return (
     <Card padded={false}>
       <DataTable empty={t("No forecasts yet. They are made every morning at 06:00, or use \"Run today's checks now\" on the dashboard.")} rows={rows} rowKey={(r) => `${r.branch_id}-${r.product_id}`} columns={[
-        { key: "product_name", label: t("Product"), render: (r) => <Link className="font-medium text-brand-700 hover:underline" href={`/forecasts/${r.product_id}`}>{r.product_name}</Link> },
+        { key: "product_name", label: t("Product"), render: (r) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/forecasts/${r.product_id}`}>{r.product_name}</Link> },
         { key: "weekly_forecast", label: t("Next 7 days"), align: "right", render: (r) => number(r.weekly_forecast, 1) },
         { key: "daily_average", label: t("Per day"), align: "right", render: (r) => number(r.daily_average, 1) },
         { key: "stock", label: t("Stock"), align: "right", render: (r) => <>{r.stock}{r.low_stock && <> <Badge tone="amber">{t("Low")}</Badge></>}</> },
@@ -60,7 +60,7 @@ async function AtRisk({ branch, t }: { branch: number | null; t: Awaited<ReturnT
     <Card title={t("Units expected to be unsold at expiry")} padded={false}>
       <p className="px-5 pt-3 text-sm text-slate-600">{t("Quantity at risk = units left − (forecast sales until the expiry date − units in batches that expire earlier). Ranked by value.")}</p>
       <DataTable empty={t("No perishable stock is expected to expire unsold.")} rows={rows} columns={[
-        { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>{r.product_name} #{r.batch_id}</Link> },
+        { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>{r.product_name} #{r.batch_id}</Link> },
         { key: "expiry_date", label: t("Expiry"), render: (r) => <>{date(r.expiry_date)}<p className="text-xs text-slate-500">{t("{days} days left", { days: r.days_left })}</p></> },
         { key: "quantity", label: t("Units left"), align: "right" },
         { key: "expected_sales", label: t("Forecast sales to expiry"), align: "right", render: (r) => number(r.expected_sales, 1) },
@@ -77,7 +77,7 @@ async function ReorderList({ branch, t }: { branch: number | null; t: Awaited<Re
   return (
     <Card title={t("What to order")} padded={false}>
       <DataTable empty={t("Nothing needs ordering now.")} rows={rows} columns={[
-        { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/forecasts/${r.product_id}`}>{r.product_name}</Link> },
+        { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/forecasts/${r.product_id}`}>{r.product_name}</Link> },
         { key: "supplier_name", label: t("Supplier"), render: (r) => r.supplier_name ?? "-" },
         { key: "stock", label: t("In stock"), align: "right" },
         { key: "demand_until_next_delivery", label: t("Expected demand"), align: "right", render: (r) => number(r.demand_until_next_delivery, 0) },

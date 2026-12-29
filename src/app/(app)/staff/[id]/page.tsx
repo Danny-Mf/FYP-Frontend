@@ -17,7 +17,7 @@ export default async function EditStaffPage({ params }: PageProps<"/staff/[id]">
   if (!person) notFound();
   return (
     <>
-      <PageHeader title={person.full_name} description={<Link href="/staff" className="text-brand-700 hover:underline">← {t("All staff")}</Link>} />
+      <PageHeader title={person.full_name} description={<Link href="/staff" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All staff")}</Link>} />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title={t("Details")} className="lg:col-span-2">
           <JsonForm method="PUT" path={`/staff/${person.id}`} submitLabel={t("Save changes")} columns={2} fields={staffFields(t, branches, me, person)} />

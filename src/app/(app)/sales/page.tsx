@@ -34,7 +34,7 @@ export default async function SalesPage({ searchParams }: PageProps<"/sales">) {
       </Filters>
       <Card padded={false}>
         <DataTable empty={t("No sales match.")} rows={result.items} columns={[
-          { key: "id", label: t("Sale"), render: (s) => <Link className="font-medium text-brand-700 hover:underline" href={`/sales/${s.id}`}>#{s.id}</Link> },
+          { key: "id", label: t("Sale"), render: (s) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/sales/${s.id}`}>#{s.id}</Link> },
           { key: "sold_at", label: t("When"), render: (s) => dateTime(s.sold_at) },
           { key: "cashier_name", label: t("Cashier") },
           { key: "item_count", label: t("Items"), align: "right" },

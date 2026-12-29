@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ActionButton } from "@/components/action-button";
 import { SalesChart } from "@/components/charts";
-import { ButtonLink, Card, DataTable, PageHeader, StatTile, StatusBadge } from "@/components/ui";
+import { Greeting } from "@/components/greeting";
+import { ButtonLink, Card, DataTable, DaysLeft, StatTile, StatusBadge } from "@/components/ui";
 import { date, dateTime, money, number } from "@/lib/format";
 import { getT } from "@/lib/i18n-server";
 import { currentBranch, getAsUser, query, requireUser } from "@/lib/session";
@@ -30,21 +31,27 @@ export default async function DashboardPage() {
   const user = await requireUser();
   if (user.role === "system_admin") redirect("/admin");
   if (user.role === "cashier") redirect("/pos");
-  return user.role === "stock_keeper" ? <KeeperDashboard /> : <ManagerDashboard />;
+  return user.role === "stock_keeper" ? <KeeperDashboard name={user.full_name} /> : <ManagerDashboard name={user.full_name} />;
 }
 
-async function ManagerDashboard() {
+async function ManagerDashboard({ name }: { name: string }) {
   const t = await getT();
   const branch = await currentBranch();
   const board = await getAsUser<ManagerBoard>(`/dashboard/manager${query({ branch_id: branch })}`);
   const keeper = await getAsUser<KeeperBoard>(`/dashboard/stock-keeper${query({ branch_id: branch })}`);
   return (
     <>
-      <PageHeader
-        title={t("Dashboard")}
-        description={t("Today's sales, stock at risk and what needs your attention.")}
+      <Greeting
+        name={name}
+        t={t}
+        focus={
+          board.expired > 0 ? t("{n} expired batches must leave the shelves before anything else.", { n: board.expired })
+            : board.critical > 0 ? t("{n} batches expire within a week. The selling strategies show how to clear them.", { n: board.critical })
+            : board.pending_approvals > 0 ? t("{n} decisions are waiting for you in Approvals.", { n: board.pending_approvals })
+            : t("Nothing urgent today. A good moment to look at the forecasts.")
+        }
         actions={
-          <ActionButton path="/jobs/nightly" label={t("Run today's checks now")} size="md"
+          <ActionButton path="/jobs/nightly" label={t("Run today's checks now")} size="md" variant="accent"
             successMessage={t("Expiry statuses, forecasts and recommendations are up to date.")} />
         }
       />
@@ -82,7 +89,7 @@ async function ManagerDashboard() {
             empty={t("Every product is above its minimum stock.")}
             rows={board.low_stock}
             columns={[
-              { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/products/${r.product_id}`}>{r.product_name}</Link> },
+              { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/products/${r.product_id}`}>{r.product_name}</Link> },
               { key: "stock", label: t("In stock"), align: "right" },
               { key: "min_stock", label: t("Minimum"), align: "right" },
             ]}
@@ -105,6 +112,7 @@ function ShelfCheck({ rows, t }: { rows: KeeperBoard["shelf_check"]; t: Awaited<
         { key: "cell_code", label: t("Cell"), className: "font-mono" },
         { key: "product_name", label: t("Product") },
         { key: "status", label: t("Status"), render: (r) => <StatusBadge status={r.status} t={t} /> },
+        { key: "days_left", label: t("Days left"), render: (r) => <DaysLeft days={r.days_left} t={t} /> },
         { key: "expiry_date", label: t("Expiry"), render: (r) => date(r.expiry_date) },
         { key: "quantity", label: t("Units"), align: "right" },
       ]}
@@ -112,16 +120,21 @@ function ShelfCheck({ rows, t }: { rows: KeeperBoard["shelf_check"]; t: Awaited<
   );
 }
 
-async function KeeperDashboard() {
+async function KeeperDashboard({ name }: { name: string }) {
   const t = await getT();
   const branch = await currentBranch();
   const board = await getAsUser<KeeperBoard>(`/dashboard/stock-keeper${query({ branch_id: branch })}`);
   return (
     <>
-      <PageHeader
-        title={t("Today's work")}
-        description={t("The shelf check list, what to bring to the shelves, and your tasks.")}
-        actions={<ButtonLink href="/restock">{t("Record a delivery")}</ButtonLink>}
+      <Greeting
+        name={name}
+        t={t}
+        focus={
+          board.expired_unconfirmed > 0 ? t("{n} expired batches are still on the shelves. Start with the shelf check.", { n: board.expired_unconfirmed })
+            : board.replenishment.length > 0 ? t("{n} products need bringing out from the store room.", { n: board.replenishment.length })
+            : t("The shelves look good. Record deliveries as they arrive.")
+        }
+        actions={<ButtonLink href="/restock" variant="accent">{t("Record a delivery")}</ButtonLink>}
       />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile label={t("Shelf check items")} value={board.shelf_check.length} tone={board.shelf_check.length ? "red" : "green"} href="/expiry/shelf-check" />
@@ -161,7 +174,7 @@ async function KeeperDashboard() {
             rows={board.recent_restocks}
             columns={[
               { key: "created_at", label: t("Received"), render: (r) => dateTime(r.created_at) },
-              { key: "note_number", label: t("Delivery note"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/stock?delivery_id=${r.delivery_id}`}>{r.note_number ?? `#${r.delivery_id}`}</Link> },
+              { key: "note_number", label: t("Delivery note"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/stock?delivery_id=${r.delivery_id}`}>{r.note_number ?? `#${r.delivery_id}`}</Link> },
               { key: "lines", label: t("Products"), align: "right" },
               { key: "value", label: t("Value"), align: "right", render: (r) => money(r.value) },
             ]}

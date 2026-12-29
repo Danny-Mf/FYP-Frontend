@@ -27,7 +27,7 @@ async function ForgotContent() {
           { name: "new_password", label: t("New password (at least 8 characters)"), type: "password", autoComplete: "new-password", minLength: 8, required: true },
         ]} />
       </section>
-      <Link href="/login" className="text-sm font-medium text-brand-700 hover:underline">← {t("Back to log in")}</Link>
+      <Link href="/login" className="text-sm font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("Back to log in")}</Link>
     </AuthShell>
   );
 }

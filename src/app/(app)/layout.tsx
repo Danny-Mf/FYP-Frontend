@@ -35,7 +35,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen">
         {ready && <Sidebar groups={navFor(user.role)} shopName={shopName} />}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="no-print sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-end gap-3 border-b border-slate-200 bg-white/90 px-4 py-2 pl-16 backdrop-blur lg:pl-6">
+          <header className="no-print sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-end gap-3 border-b border-[#e7e1d5] bg-paper/85 px-4 py-2 pl-16 backdrop-blur lg:pl-6">
             {ready && !user.branch_id && branches.length > 1 && <BranchSwitcher branches={branches} current={branch} />}
             {ready && user.branch_id && <span className="text-sm text-slate-600">{user.branch_name}</span>}
             <LanguageSwitch />

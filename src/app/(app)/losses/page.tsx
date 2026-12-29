@@ -31,7 +31,7 @@ export default async function LossesPage({ searchParams }: PageProps<"/losses">)
         <DataTable empty={t("Nothing recorded.")} rows={rows} columns={[
           { key: "removal_date", label: t("Date"), render: (r) => date(r.removal_date) },
           { key: "type", label: t("Type"), render: (r) => t(words(r.type)) },
-          { key: "product_name", label: t("Product"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>{r.product_name}</Link> },
+          { key: "product_name", label: t("Product"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>{r.product_name}</Link> },
           { key: "quantity", label: t("Units"), align: "right" },
           { key: "details", label: t("Details"), render: (r) => <span className="text-xs">{r.reason}{r.method && ` · ${t(words(r.method))}`}{r.witness && ` · ${t("witness")}: ${r.witness}`}{r.supplier_name && ` · ${r.supplier_name}`}</span> },
           { key: "loss_value", label: t("Loss"), align: "right", render: (r) => <>{money(r.loss_value)}{r.credit_value > 0 && <p className="text-xs text-slate-500">{t("credit {value}", { value: money(r.credit_value) })}</p>}</> },

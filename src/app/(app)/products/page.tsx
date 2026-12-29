@@ -58,7 +58,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
           empty={t("No products match.")}
           rows={result.items}
           columns={[
-            { key: "name", label: t("Product"), render: (p) => <><Link className="font-medium text-brand-700 hover:underline" href={`/products/${p.id}`}>{p.name}</Link><p className="font-mono text-xs text-slate-500">{p.code}</p></> },
+            { key: "name", label: t("Product"), render: (p) => <><Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/products/${p.id}`}>{p.name}</Link><p className="font-mono text-xs text-slate-500">{p.code}</p></> },
             { key: "category_name", label: t("Category") },
             { key: "is_perishable", label: t("Type"), render: (p) => (p.is_perishable ? <Badge tone="amber">{t("Perishable")}</Badge> : <Badge tone="blue">{t("Non-perishable")}</Badge>) },
             { key: "default_cell_code", label: t("Location"), className: "font-mono", render: (p) => p.default_cell_code ?? "-" },

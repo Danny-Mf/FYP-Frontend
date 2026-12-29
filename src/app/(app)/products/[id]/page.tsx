@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
   return (
     <>
       <PageHeader title={product.name}
-        description={<Link href="/products" className="text-brand-700 hover:underline">← {t("All products")}</Link>}
+        description={<Link href="/products" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All products")}</Link>}
         actions={user.role !== "cashier" && <ButtonLink href={`/restock?product=${product.id}`}>{t("Restock")}</ButtonLink>} />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title={t("Details")} className="lg:col-span-2">
@@ -63,8 +63,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
           rows={product.batches}
           rowKey={(r) => `${r.batch_id}-${r.cell_id}`}
           columns={[
-            { key: "cell_code", label: t("Cell"), className: "font-mono", render: (r) => <Link className="text-brand-700 hover:underline" href={`/layout/cells/${r.cell_id}`}>{r.cell_code}</Link> },
-            { key: "batch_id", label: t("Batch"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/batches/${r.batch_id}`}>#{r.batch_id}</Link> },
+            { key: "cell_code", label: t("Cell"), className: "font-mono", render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/layout/cells/${r.cell_id}`}>{r.cell_code}</Link> },
+            { key: "batch_id", label: t("Batch"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${r.batch_id}`}>#{r.batch_id}</Link> },
             { key: "quantity", label: t("Units"), align: "right" },
             { key: "expiry_date", label: t("Expiry"), render: (r) => (r.expiry_date ? date(r.expiry_date) : t("No expiry")) },
             { key: "status", label: t("Status"), render: (r) => <StatusBadge status={r.status} t={t} /> },

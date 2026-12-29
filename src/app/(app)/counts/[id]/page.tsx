@@ -19,7 +19,7 @@ export default async function CountPage({ params }: PageProps<"/counts/[id]">) {
   return (
     <>
       <PageHeader title={t("Count #{id}: {scope}", { id: count.id, scope: count.scope_label })}
-        description={<Link href="/counts" className="text-brand-700 hover:underline">← {t("All counts")}</Link>}
+        description={<Link href="/counts" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All counts")}</Link>}
         actions={<PrintButton label={t("Print count sheet")} />} />
       <Card>
         <DetailList items={[

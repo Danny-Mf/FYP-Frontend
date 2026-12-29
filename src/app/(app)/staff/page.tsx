@@ -23,7 +23,7 @@ export default async function StaffPage() {
           empty={t("No staff yet.")}
           rows={staff}
           columns={[
-            { key: "full_name", label: t("Name"), render: (p) => <Link className="font-medium text-brand-700 hover:underline" href={`/staff/${p.id}`}>{p.full_name}</Link> },
+            { key: "full_name", label: t("Name"), render: (p) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/staff/${p.id}`}>{p.full_name}</Link> },
             { key: "login", label: t("Login"), render: (p) => <><p>{p.email}</p><p className="text-xs text-slate-500">{[p.username, p.phone && `+${p.phone}`].filter(Boolean).join(" · ")}</p></> },
             { key: "role", label: t("Role"), render: (p) => t(ROLE_NAMES[p.role]) },
             { key: "branch_id", label: t("Branch"), render: (p) => (p.branch_id ? names.get(p.branch_id) ?? "-" : t("All branches")) },

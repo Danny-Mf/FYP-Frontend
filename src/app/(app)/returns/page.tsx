@@ -22,7 +22,7 @@ export default async function ReturnsPage({ searchParams }: PageProps<"/returns"
       <Card padded={false}>
         <DataTable empty={t("No returns.")} rows={rows} columns={[
           { key: "created_at", label: t("When"), render: (r) => dateTime(r.created_at) },
-          { key: "sale_id", label: t("Sale"), render: (r) => <Link className="text-brand-700 hover:underline" href={`/sales/${r.sale_id}`}>#{r.sale_id}</Link> },
+          { key: "sale_id", label: t("Sale"), render: (r) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/sales/${r.sale_id}`}>#{r.sale_id}</Link> },
           { key: "product_name", label: t("Product") },
           { key: "quantity", label: t("Units"), align: "right" },
           { key: "refund_amount", label: t("Refund"), align: "right", render: (r) => money(r.refund_amount) },

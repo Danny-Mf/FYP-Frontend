@@ -24,7 +24,7 @@ export default async function BatchPage({ params }: PageProps<"/batches/[id]">) 
   return (
     <>
       <PageHeader title={t("Batch #{id}: {name}", { id: batch.id, name: batch.product_name })}
-        description={<Link href={`/products/${batch.product_id}`} className="text-brand-700 hover:underline">← {batch.product_name}</Link>}
+        description={<Link href={`/products/${batch.product_id}`} className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {batch.product_name}</Link>}
         actions={batch.qty_remaining > 0 && <>
           <ButtonLink href={`/stock/transfer?batch=${batch.id}`} variant="secondary">{t("Move")}</ButtonLink>
           <ButtonLink href={`/losses/new?batch=${batch.id}`} variant="secondary">{t("Record damage, disposal or return")}</ButtonLink>
@@ -62,7 +62,7 @@ export default async function BatchPage({ params }: PageProps<"/batches/[id]">) 
       </Card>
       <Card title={t("Locations")} padded={false}>
         <DataTable empty={t("No units left.")} rows={batch.locations} columns={[
-          { key: "cell_code", label: t("Cell"), className: "font-mono", render: (l) => <Link className="text-brand-700 hover:underline" href={`/layout/cells/${l.cell_id}`}>{l.cell_code}</Link> },
+          { key: "cell_code", label: t("Cell"), className: "font-mono", render: (l) => <Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/layout/cells/${l.cell_id}`}>{l.cell_code}</Link> },
           { key: "zone_name", label: t("Zone"), render: (l) => <>{l.zone_name} {l.is_sales_floor && <Badge tone="green">{t("Shop floor")}</Badge>}</> },
           { key: "quantity", label: t("Units"), align: "right" },
         ]} />

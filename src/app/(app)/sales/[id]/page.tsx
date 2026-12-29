@@ -22,7 +22,7 @@ export default async function SalePage({ params }: PageProps<"/sales/[id]">) {
   const returnable = sale.items.filter((i) => i.quantity > i.returned_quantity);
   return (
     <>
-      <PageHeader title={t("Sale #{id}", { id: sale.id })} description={<Link href="/sales" className="text-brand-700 hover:underline">← {t("All sales")}</Link>}
+      <PageHeader title={t("Sale #{id}", { id: sale.id })} description={<Link href="/sales" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All sales")}</Link>}
         actions={<ButtonLink href={`/sales/${sale.id}/receipt`}>{t("Receipt")}</ButtonLink>} />
       {sale.status === "void_pending" && (
         <Notice tone="amber">
@@ -48,7 +48,7 @@ export default async function SalePage({ params }: PageProps<"/sales/[id]">) {
       <Card title={t("Items")} padded={false}>
         <DataTable empty="" rows={sale.items} columns={[
           { key: "product_name", label: t("Product"), render: (i) => <>{i.product_name}{i.promotion && <p className="text-xs text-green-700">{i.promotion}</p>}</> },
-          { key: "batch", label: t("Batch / cell"), className: "text-xs", render: (i) => <><Link className="text-brand-700 hover:underline" href={`/batches/${i.batch_id}`}>#{i.batch_id}</Link> <span className="font-mono">{i.cell_code}</span></> },
+          { key: "batch", label: t("Batch / cell"), className: "text-xs", render: (i) => <><Link className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/batches/${i.batch_id}`}>#{i.batch_id}</Link> <span className="font-mono">{i.cell_code}</span></> },
           { key: "quantity", label: t("Units"), align: "right", render: (i) => <>{i.quantity}{i.returned_quantity > 0 && <p className="text-xs text-amber-700">{t("{n} returned", { n: i.returned_quantity })}</p>}</> },
           { key: "unit_price", label: t("Price"), align: "right", render: (i) => money(i.unit_price) },
           { key: "discount", label: t("Discount"), align: "right", render: (i) => (i.discount ? `−${money(i.discount)}` : "-") },

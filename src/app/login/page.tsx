@@ -14,7 +14,7 @@ async function LoginContent({ searchParams }: { searchParams: Promise<{ reset?: 
   const t = await getT();
   const { reset } = await searchParams;
   return (
-    <AuthShell title={t("Log in")}>
+    <AuthShell title={t("Welcome back")} subtitle={t("Log in to see what needs your attention today.")}>
       <RedirectIfLoggedIn />
       {reset && <Notice tone="green">{t("Your password was changed. Log in with the new one.")}</Notice>}
       <Form
@@ -26,8 +26,8 @@ async function LoginContent({ searchParams }: { searchParams: Promise<{ reset?: 
         ]}
       />
       <div className="flex flex-wrap justify-between gap-2 text-sm">
-        <Link href="/forgot-password" className="font-medium text-brand-700 hover:underline">{t("Forgot your password?")}</Link>
-        <span>{t("New shop?")} <Link href="/signup" className="font-medium text-brand-700 hover:underline">{t("Register")}</Link></span>
+        <Link href="/forgot-password" className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">{t("Forgot your password?")}</Link>
+        <span>{t("New shop?")} <Link href="/signup" className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">{t("Register")}</Link></span>
       </div>
       <p className="text-xs text-slate-500">{t("After 3 wrong passwords the account is locked for 15 minutes.")}</p>
     </AuthShell>

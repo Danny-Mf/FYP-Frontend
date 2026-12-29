@@ -66,7 +66,7 @@ export default async function ApprovalsPage() {
                 <div className="min-w-0 space-y-1">
                   <p className="flex flex-wrap items-center gap-2"><Badge tone="amber">{t(KINDS[a.kind] ?? a.kind)}</Badge><span className="font-semibold">{a.title}</span></p>
                   <p className="text-sm text-slate-700">{a.details}</p>
-                  <p className="text-xs text-slate-500">{t("Requested by {name}, {when}", { name: a.requested_by || "-", when: dateTime(a.created_at) })} · <Link href={a.link} className="text-brand-700 hover:underline">{t("Details")}</Link></p>
+                  <p className="text-xs text-slate-500">{t("Requested by {name}, {when}", { name: a.requested_by || "-", when: dateTime(a.created_at) })} · <Link href={a.link} className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">{t("Details")}</Link></p>
                 </div>
                 <div className="flex flex-wrap gap-2">{actions(a)}</div>
               </div>

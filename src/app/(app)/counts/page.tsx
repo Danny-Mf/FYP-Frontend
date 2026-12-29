@@ -28,7 +28,7 @@ export default async function CountsPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card padded={false} className="lg:col-span-2">
           <DataTable empty={t("No counts yet.")} rows={counts} columns={[
-            { key: "id", label: t("Count"), render: (c) => <Link className="font-medium text-brand-700 hover:underline" href={`/counts/${c.id}`}>#{c.id} {c.scope_label}</Link> },
+            { key: "id", label: t("Count"), render: (c) => <Link className="font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/counts/${c.id}`}>#{c.id} {c.scope_label}</Link> },
             { key: "created_at", label: t("Started"), render: (c) => <>{dateTime(c.created_at)}<p className="text-xs text-slate-500">{c.started_by_name}</p></> },
             { key: "progress", label: t("Counted"), align: "right", render: (c) => `${c.lines_counted}/${c.lines_total}` },
             { key: "variance_value", label: t("Variance"), align: "right", render: (c) => <>{c.variance_units} {t("units")}<p className="text-xs">{money(c.variance_value)}</p></> },

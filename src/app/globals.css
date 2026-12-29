@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
+/* Identity: time, shelves and price tags. Deep ink, receipt paper, a tomato
+ * accent. Green is kept for one meaning only: stock that is "Safe" (SRS 5.1). */
 :root {
   color-scheme: light;
-  --background: #f6f7f9;
-  --foreground: #14181f;
+  --background: #f6f3ec; /* receipt paper */
+  --foreground: #141a2e; /* ink */
 }
 
 @theme inline {
@@ -11,14 +13,20 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
 
-  /* Brand: a fresh green, with neutral slate surfaces. */
-  --color-brand-50: #ecfdf3;
-  --color-brand-100: #d1fadf;
-  --color-brand-600: #0f8a4f;
-  --color-brand-700: #0b6e3f;
-  --color-brand-800: #0a5733;
-  --color-brand-900: #083f26;
+  /* "brand" is the tomato accent; 900 is the ink of the sidebar. */
+  --color-brand-50: #fff1eb;
+  --color-brand-100: #ffd9cb;
+  --color-brand-600: #e4572e;
+  --color-brand-700: #c2411c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #141a2e;
+
+  --color-ink-700: #2a3352;
+  --color-ink-800: #1d2440;
+  --color-ink-900: #141a2e;
+  --color-paper: #f6f3ec;
 
   /* Charts: the validated categorical order (dataviz reference palette). */
   --color-series-1: #257de0;
@@ -27,9 +35,61 @@
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* A faint dot grid, like the squared paper of a stock book. */
+  background-image: radial-gradient(rgb(20 26 46 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* The torn edge at the bottom of a receipt. */
+.receipt-edge {
+  position: relative;
+}
+.receipt-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 10px;
+  background:
+    linear-gradient(135deg, white 5px, transparent 0) 0 0 / 14px 10px repeat-x,
+    linear-gradient(225deg, white 5px, transparent 0) 0 0 / 14px 10px repeat-x;
+  filter: drop-shadow(0 2px 1px rgb(20 26 46 / 0.06));
+}
+
+/* Barcode stripes, used as a quiet decoration. */
+.barcode-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 4px,
+    currentColor 4px 5px,
+    transparent 5px 8px,
+    currentColor 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tick {
+    transform-origin: 50% 50%;
+    animation: tick 12s steps(12) infinite;
+  }
+  @keyframes tick {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 /* Printing labels, receipts and reports: hide the app around the page. */

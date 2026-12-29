@@ -19,7 +19,7 @@ export default async function ForecastPage({ params, searchParams }: PageProps<"
   const [tone, label] = CONFIDENCE[chart.confidence];
   return (
     <>
-      <PageHeader title={t("Forecast: {name}", { name: chart.product_name })} description={<Link href="/forecasts" className="text-brand-700 hover:underline">← {t("All forecasts")}</Link>} />
+      <PageHeader title={t("Forecast: {name}", { name: chart.product_name })} description={<Link href="/forecasts" className="text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600">← {t("All forecasts")}</Link>} />
       <Card>
         <DetailList items={[
           [t("Model"), t(chart.model)],

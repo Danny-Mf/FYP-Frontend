@@ -23,7 +23,7 @@ export default async function ShopsPage() {
           { key: "created_at", label: t("Registered"), render: (s) => date(s.created_at.slice(0, 10)) },
           { key: "is_active", label: t("Status"), render: (s) => (s.is_active ? <Badge tone="green">{t("Active")}</Badge> : <Badge tone="red">{t("Suspended")}</Badge>) },
           { key: "act", label: "", align: "right", render: (s) => <span className="flex justify-end gap-2">
-            <a className="text-sm font-medium text-brand-700 hover:underline" href={`/api/download${query({ path: `/platform/shops/${s.id}/export` })}`}>{t("Export data")}</a>
+            <a className="text-sm font-medium text-ink-900 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-600" href={`/api/download${query({ path: `/platform/shops/${s.id}/export` })}`}>{t("Export data")}</a>
             <ActionButton method="PUT" path={`/platform/shops/${s.id}/active?is_active=${!s.is_active}`} label={s.is_active ? t("Suspend") : t("Reactivate")}
               variant={s.is_active ? "danger" : "secondary"} confirm={s.is_active ? t("Suspend {name}? Its staff will be logged out.", { name: s.name }) : undefined} />
           </span> },
